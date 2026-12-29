@@ -1,0 +1,15 @@
+
+/* revisi login: garis dengan ikon ✦, kotak emas, foto & hak cipta mengikuti tinggi layar */
+.login__kiri { --h: max(100vh, 640px); min-height: var(--h); }
+.login__emas { position: absolute; top: 61px; right: 68px; width: 64px; height: 34px; background: linear-gradient(-90deg, rgb(208, 157, 55) 0%, rgba(208, 157, 55, 0) 100%); }
+.login__garis { display: flex; align-items: center; margin: 36px -5px 0 0; }
+.login__garis i { height: 1px; background: #fff; }
+.login__garis i:first-child { flex: 1; }
+.login__garis i:last-child { width: 56px; }
+.login__garis b { width: 9px; margin: 0 8px; font: 400 10px/1 sans-serif; text-align: center; }
+.login__foto { position: absolute; inset: 0; display: block; margin: 0; pointer-events: none; }
+.login__foto img { position: absolute; left: 50%; margin-top: 0; width: calc(var(--h) * .0937); }
+.login__foto img:nth-child(1) { top: calc(var(--h) * .3564); height: calc(var(--h) * .2729); margin-left: calc(var(--h) * -.1436); }
+.login__foto img:nth-child(2) { top: calc(var(--h) * .4318); height: calc(var(--h) * .3045); margin-left: calc(var(--h) * -.0438); }
+.login__foto img:nth-child(3) { top: calc(var(--h) * .4094); height: calc(var(--h) * .22); margin-left: calc(var(--h) * .0570); }
+.login__kiri small { bottom: 19px; font-size: 14px; opacity: .5; }

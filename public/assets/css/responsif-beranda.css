@@ -1,0 +1,162 @@
+/* ===== responsif-beranda.css : Beranda untuk tablet & HP (aktif hanya di bawah 1180px; desktop tidak berubah) =====
+   Dimuat setelah beranda.css, beranda-tengah.css, beranda-visual.css. */
+@media (max-width: 1180px) {
+
+  /* ---------- BAGIAN ATAS: hero, pintasan, kata sambutan ---------- */
+  .b-atas__stage { height: auto; display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: 48px; }
+  .b-atas__pita, .pintasan, .pintasan__garis { display: none; }
+
+  .hero { position: relative; inset: auto; grid-row: 1; height: auto; min-height: 420px; padding: 56px 20px 44px; overflow: hidden; display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .hero__abu { height: 100%; }
+  .hero__gambar, .hero__gelap { top: 0; left: 0; width: 100%; height: 100%; transform: none; }
+  .hero__default { height: 100%; transform: none; object-fit: cover; }
+  .hero > span, .hero > h1, .hero > p, .hero > div:not(.hero__abu):not(.hero__gambar):not(.hero__gelap), .hero__tombol { position: relative; z-index: 3; left: auto; top: auto; }
+  .hero__sapa { flex: 0 0 100%; }
+  .hero__judul { flex: 0 0 100%; width: auto; margin-top: 10px; font-size: 40px; line-height: 1.15; }
+  .hero__hias { flex: 0 0 100%; max-width: 213px; margin: 22px 0; }
+  .hero__tagline { flex: 0 0 100%; width: auto; max-width: 640px; line-height: 1.6; }
+  .hero__tombol { width: auto; min-width: 164px; margin: 26px 12px 0 0; padding-right: 0; gap: 16px; }
+  .hero__tombol--emas, .hero__tombol--putih { left: auto; }
+
+  .pintasan__isi { position: relative; grid-row: 2; width: auto; height: auto; padding: 28px 20px; background: var(--krem); display: grid; gap: 26px; }
+  .pintasan__item { position: relative; top: auto; left: auto !important; width: auto; height: auto; min-height: 52px; }
+  .pintasan__item strong, .pintasan__item em { position: static; display: block; width: auto; margin-left: 68px; }
+  .pintasan__item em { margin-top: 6px; }
+
+  .sambutan__label, .sambutan__judul, .sambutan__teks { position: relative; left: auto; top: auto; width: auto; margin: 0 20px; }
+  .sambutan__label { grid-row: 3; margin-top: 40px; }
+  .sambutan__judul { grid-row: 4; margin-top: 8px; font-size: 34px; letter-spacing: 1.4px; }
+  .sambutan__teks { grid-row: 5; height: auto; margin-top: 18px; font-size: 16px; letter-spacing: .4px; text-align: left; }
+  .sambutan__tombol { position: relative; left: auto; top: auto; grid-row: 6; justify-self: start; margin: 24px 20px 0; }
+
+  /* ---------- KATA SAMBUTAN: foto di samping teks (tablet), disembunyikan di HP ---------- */
+  .hero, .pintasan__isi { grid-column: 1 / -1; }
+  .sambutan__label, .sambutan__judul, .sambutan__teks, .sambutan__tombol { grid-column: 1; }
+  .sambutan__wadah { display: none; }
+
+  /* ---------- ARTIKEL + VIDEO ---------- */
+  .b-tengah__stage { height: auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px 20px; padding: 0 20px 64px; }
+  .b-tengah__stage > * { position: relative; z-index: 1; }
+  .b-tengah__stage > .jangkar { top: auto !important; height: 0; grid-column: 1 / -1; }
+  .b-tengah__stage > .judul-label { margin-top: 40px; }
+
+  /* bagian artikel: kain berjuntai mengisi seluruh bagian (ukuran gambar tidak dipaksa; hanya sisi kiri-kanan yang terpotong, juntaian atas-bawah utuh).
+     Yang menyesuaikan layar adalah JUMLAH kartu: HP 1, tablet 2, lebar 1000px ke atas 3. */
+  .b-artikel { display: grid; grid-column: 1 / -1; position: relative; z-index: 1; margin: 0 -20px; padding: 56px 20px 190px; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px 20px; }
+  .b-artikel > * { position: relative; z-index: 1; left: auto; top: auto; }
+  .b-artikel > .kain { position: absolute; z-index: 0; inset: 0; width: auto; height: auto; transform: none; }
+  .kain img { object-fit: cover; object-position: center; }
+  .b-artikel > .jangkar { position: absolute; left: 0; top: 0 !important; height: 0; }
+  .b-artikel__kartu { display: contents; }
+  .judul-label, .judul-besar, .link-lengkap { grid-column: 1 / -1; left: auto !important; top: auto !important; width: auto !important; height: auto; }
+  .judul-besar { font-size: 34px; letter-spacing: 1.4px; margin-top: -16px; }
+  .link-lengkap { display: inline-flex; align-items: center; gap: 10px; justify-self: start; margin-top: -8px; }
+  .link-lengkap span, .link-lengkap img { position: static; }
+
+  .acard { position: relative; left: auto !important; top: auto; grid-column: span 6; width: auto; height: auto; display: flex; flex-direction: column; background: #fff; box-shadow: 0 4px 2px rgba(0, 0, 0, .25); padding-bottom: 24px; }
+  .acard > * { position: static; top: auto !important; left: auto; }
+  .acard__kotak { display: none; }
+  .acard__gambar { position: relative; width: 100%; height: auto; aspect-ratio: 395 / 232; }
+  .acard__foto, .acard__foto--1, .acard__foto--3 { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; transform: none; }
+  .acard__tgl, .acard__judul, .acard__ringkas, .acard__baca { width: auto; height: auto; margin: 0 20px; }
+  .acard__tgl { margin-top: 16px; }
+  .acard__judul { margin-top: 10px; }
+  .acard__ringkas { flex: 1; margin-top: 10px; }
+  .acard__baca { margin-top: 16px; }
+  .acard__panah { position: absolute; left: 177px; top: auto !important; bottom: 27px; }
+
+  .vcard { position: relative; left: auto !important; top: auto; grid-column: span 6; width: auto; height: auto; padding: 13px 15px 24px; display: block; }
+  .vcard > * { position: static; left: auto; top: auto; }
+  .vcard__foto { position: relative; width: 100%; height: auto; aspect-ratio: 256 / 306; }
+  .vcard__pil { position: relative; float: right; margin: 16px 0 0 8px; }
+  .vcard__judul { display: block; width: auto; height: auto; max-height: 40px; margin-top: 16px; }
+  .vcard__tgl { display: block; width: auto; margin-top: 8px; }
+  .vcard__isi { width: auto; height: auto; max-height: 108px; margin-top: 14px; }
+  .vcard__tonton { position: relative; left: auto; top: auto; display: block; width: 220px; max-width: 100%; height: 44px; margin: 18px auto 0; }
+
+  .vpop__bar { padding: 0 14px; }
+  .vpop__layar { padding: 0 12px 24px; }
+
+  /* ---------- VISUAL 360° + MEDIA PARTNER ---------- */
+  .b-visual__pita-gelap, .vt-pita, .mp-jabat { display: none; }
+  .b-visual__stage { height: auto; display: grid; grid-template-columns: 52px minmax(0, 1fr) 52px; column-gap: 8px; align-items: start; padding: 0 12px 72px; }
+  .b-visual__stage > * { position: relative; left: auto; top: auto; z-index: 1; }
+  .b-visual__stage > .vt-kain { position: relative; z-index: 0; grid-row: 2 / 6; grid-column: 1 / -1; align-self: stretch; margin: 0 -12px; width: auto; height: auto; transform: none; }
+  .vt-kain img { left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .b-visual__stage > .jangkar { top: auto !important; grid-row: 2; grid-column: 1 / -1; height: 0; }
+
+  .vt-pengantar { grid-row: 1; grid-column: 1 / -1; width: auto; margin: 0 -12px; padding: 44px 24px; background: var(--coklat-gelap); }
+  .vt-judul { grid-row: 2; grid-column: 1 / -1; width: auto; height: auto; margin: 44px 0 28px; font-size: 44px; line-height: 1.1; }
+  .vt-window { grid-row: 3; grid-column: 2; width: 100%; height: auto; justify-self: center; max-width: calc(var(--vt-tampil, 1) * 300px + (var(--vt-tampil, 1) - 1) * 16px); }
+  .vt-track { width: 100%; gap: 16px; }
+  .vt-card { flex: 0 0 calc((100% - (var(--vt-tampil, 1) - 1) * 16px) / var(--vt-tampil, 1)); width: auto; height: auto; aspect-ratio: 317 / 409; }
+  .vt-panah { grid-row: 3; align-self: center; top: auto; width: 46px; height: 46px; }
+  .vt-panah--kiri { grid-column: 1; left: auto; }
+  .vt-panah--kanan { grid-column: 3; left: auto; }
+  .vt-panah img { left: 50% !important; top: 50% !important; width: 16px; height: 17px; transform: translate(-50%, -50%); }
+  .vt-panah--kanan img { transform: translate(-50%, -50%) rotate(180deg); }
+  .vt-titik { grid-row: 4; grid-column: 1 / -1; width: auto; margin-top: 22px; }
+  .vt-uraian { grid-row: 5; grid-column: 1 / -1; width: auto; margin: 28px 8px 44px; font-size: 14px; }
+
+  .mp-judul { grid-row: 6; grid-column: 1 / -1; width: auto; height: auto; margin-top: 72px; font-size: 34px; letter-spacing: 1.4px; }
+  .mp-uraian { grid-row: 7; grid-column: 1 / -1; width: auto; margin: 12px 8px 0; font-size: 16px; }
+  .mp-card { left: auto !important; width: 312px; height: 312px; grid-column: 1 / -1; justify-self: center; margin-top: 28px; }
+  .mp-card:nth-of-type(1) { grid-row: 8; }
+  .mp-card:nth-of-type(2) { grid-row: 9; }
+}
+
+@media (min-width: 900px) and (max-width: 1180px) {
+  .pintasan__isi { grid-template-columns: repeat(3, 1fr); gap: 0; padding: 36px 24px; }
+  .pintasan__item { padding: 0 20px; }
+  .pintasan__item + .pintasan__item { border-left: 1px solid var(--emas); }
+}
+@media (min-width: 1000px) and (max-width: 1180px) {
+  .acard { grid-column: span 4; }
+  .vcard { grid-column: span 3; }
+}
+@media (max-width: 639px) {
+  .hero__judul { font-size: 30px; }
+  .sambutan__judul, .judul-besar, .mp-judul { font-size: 28px; }
+  .vt-judul { font-size: 34px; }
+  .acard, .vcard { grid-column: span 12; }
+}
+@media (max-width: 359px) { .mp-card { zoom: .85; } }
+
+/* .b-artikel dan pembungkus kartu tidak punya kotak sendiri di desktop (tata letak desktop tidak berubah) */
+.b-artikel, .b-artikel__kartu { display: contents; }
+/* di desktop elemen di dalam pembungkus tetap diposisikan absolut seperti semula (dulu didapat dari ".b-tengah__stage > *") */
+@media (min-width: 1181px) {
+  .b-artikel > *, .b-artikel__kartu > * { position: absolute; }
+}
+@media (max-width: 1180px) {
+  .b-artikel { display: grid; }
+  .b-artikel__kartu { display: contents; }
+}
+
+/* tablet (640-1180px): foto sambutan di kolom kanan, sejajar teks */
+@media (min-width: 640px) and (max-width: 1180px) {
+  .b-atas__stage { grid-template-columns: minmax(0, 1fr) clamp(240px, 34vw, 340px); }
+  .sambutan__wadah { display: block; position: relative; grid-column: 2; grid-row: 3 / 7; align-self: center; width: 100%; aspect-ratio: 1; margin: 40px 20px 0 0; }
+  .sambutan__wadah .sambutan__kotak { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 9%; }
+  .sambutan__wadah .sambutan__foto { position: absolute; left: 10.87%; top: 10.87%; width: 78.26%; height: 78.26%; }
+}
+/* jumlah kartu artikel mengikuti lebar layar (kain tidak dikecilkan) */
+@media (max-width: 639px) { .b-artikel__kartu > .acard:nth-child(n+2) { display: none; } }
+@media (min-width: 640px) and (max-width: 999px) { .b-artikel__kartu > .acard:nth-child(n+3) { display: none; } }
+@media (max-width: 999px) { .b-artikel { padding-bottom: 180px; } }
+
+/* HP / layar sentuh: tampilkan kondisi "hover" secara permanen */
+@media (hover: none), (pointer: coarse) {
+  /* Kartu Visual 360°: foto menggelap + ikon 360° + nama */
+  .vt-card__gelap, .vt-card__info { opacity: 1; }
+
+  /* Kartu Media Partner: latar krem + garis tepi + logo berwarna */
+  .mp-card { background: #FCF7EF; box-shadow: inset 0 0 0 1px #e9dfd7; }
+  .mp-card__logo img { filter: saturate(1); }
+}
+
+/* Di layar HP kecil, kartunya sedikit lebih sempit dari desktop, jadi ikon dan teks diperkecil sedikit */
+@media (max-width: 639px) {
+  .vt-card__info img { width: 140px; }
+  .vt-card__info b { font-size: 26px; }
+}

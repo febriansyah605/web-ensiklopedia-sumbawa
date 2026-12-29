@@ -1,0 +1,10 @@
+/* grafik kategori populer: garis bantu putus-putus + angka skala dinamis */
+.plot { position: relative; height: 250px; margin-bottom: 190px; padding-right: 56px; box-sizing: border-box; }
+.plot .batang { position: relative; height: 100%; margin-bottom: 0; }
+.skala { position: absolute; left: 0; right: 56px; top: 0; bottom: 0; pointer-events: none; }
+.skala div { position: absolute; left: 0; right: 0; border-top: 1px dashed #333; }
+.skala span { position: absolute; left: 100%; top: -9px; margin-left: 12px; font-size: 14px; line-height: 18px; }
+
+/* animasi: batang naik/turun halus saat filter diganti */
+.batang i { transition: height .8s cubic-bezier(.22, 1, .36, 1), opacity .5s ease; }
+.skala div { transition: bottom .8s cubic-bezier(.22, 1, .36, 1); }

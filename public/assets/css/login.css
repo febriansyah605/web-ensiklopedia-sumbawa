@@ -1,0 +1,52 @@
+/* Halaman login admin — ukuran diambil dari desain Figma (1512x982) */
+.lg { display: flex; min-height: 100vh; margin: 0; font-family: Inter, Arial, sans-serif; background: var(--krem); }
+
+.lg__kiri { --h: max(100vh, 640px); position: relative; isolation: isolate; overflow: hidden; flex: none; width: 60%; min-height: var(--h);
+  color: #fff; background: linear-gradient(71.1deg, #291e17 4.8%, #503a2c 100%); }
+/* motif kain di atas gradien, opasitas 2% (setelan Figma) */
+.lg__kiri::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .02;
+  background: url('../images/kain/login-motif-kain.jpg') no-repeat 3px 0 / 1693px 100%; }
+.lg__kiri h1, .lg__kiri p { position: absolute; left: 73px; margin: 0; font-family: "Times New Roman", serif; font-weight: 400; white-space: nowrap; }
+.lg__kiri h1 { top: 57px; font-size: 50px; line-height: 34px; }
+.lg__kiri p { top: 105px; font-size: 23px; line-height: 28px; }
+.lg__emas { position: absolute; top: 61px; right: 68px; width: 64px; height: 34px; background: linear-gradient(-90deg, rgb(208, 157, 55) 0%, rgba(208, 157, 55, 0) 100%); }
+.lg__garis { position: absolute; top: 174px; left: 73px; right: 68px; display: flex; align-items: center; height: 1px; }
+.lg__garis i { height: 1px; background: #fff; }
+.lg__garis i:first-child { flex: 1; }
+.lg__garis i:last-child { width: 56px; }
+.lg__garis b { width: 9px; margin: 0 8px; font: 400 10px/1 sans-serif; text-align: center; }
+
+/* tiga foto: posisi & ukuran mengikuti tinggi layar (desain 982px) */
+.lg__foto { position: absolute; inset: 0; pointer-events: none; }
+.lg__foto img { position: absolute; left: 50%; margin-top: 0; width: calc(var(--h) * .0937); }
+.lg__foto img:nth-child(1) { top: calc(var(--h) * .3564); height: calc(var(--h) * .2729); margin-left: calc(var(--h) * -.1436); }
+.lg__foto img:nth-child(2) { top: calc(var(--h) * .4318); height: calc(var(--h) * .3045); margin-left: calc(var(--h) * -.0438); }
+.lg__foto img:nth-child(3) { top: calc(var(--h) * .4094); height: calc(var(--h) * .22); margin-left: calc(var(--h) * .0570); }
+.lg__kiri small { position: absolute; left: 0; right: 0; bottom: 36px; text-align: center; font: 400 14px/18px Inter, Arial, sans-serif; color: rgba(255, 255, 255, .5); }
+
+.lg__form { position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-bottom: 7px;
+  background: var(--krem); box-shadow: -4px 0 2px rgba(0, 0, 0, .71); }
+.lg__form h2 { margin: 0 0 43px; font: 400 30px/68px "Times New Roman", serif; color: #2f211a; }
+.lg__isian { box-sizing: border-box; display: flex; align-items: center; gap: 30px; width: 398px; height: 63px; margin-bottom: 40px; padding: 0 19px 0 22px; border: 2px solid #261903; }
+.lg__isian--bawah { margin-bottom: 47px; }
+.lg__isian input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font: 400 16px Inter, Arial, sans-serif; color: #261903; }
+.lg__isian input::placeholder { color: #958c84; opacity: 1; }
+.lg__isian button { display: grid; place-items: center; flex: none; }
+#mata .buka, #mata.lihat .tutup { display: none; }
+#mata.lihat .buka { display: block; }
+.lg__masuk { width: 116px; height: 49px; background: #261903; color: #fff; font: 700 15px Inter, Arial, sans-serif; }
+.lg__salah { margin: 18px 0 0; color: #a32020; font-size: 14px; }
+
+/* login di layar kecil: panel coklat jadi kepala, form di bawahnya */
+@media (max-width: 900px) {
+  body { min-width: 0; }
+  .lg { flex-direction: column; }
+  .lg__kiri { width: 100%; min-height: 0; padding: 36px 20px 28px; box-sizing: border-box; text-align: center; }
+  .lg__kiri h1, .lg__kiri p { position: static; white-space: normal; }
+  .lg__kiri h1 { font-size: 34px; line-height: 40px; }
+  .lg__kiri p { font-size: 16px; line-height: 22px; margin-top: 6px; }
+  .lg__emas, .lg__garis, .lg__foto, .lg__kiri small { display: none; }
+  .lg__form { justify-content: flex-start; padding: 40px 20px; box-shadow: none; }
+  .lg__isian { width: 100%; max-width: 398px; margin-bottom: 24px; gap: 14px; }
+}
+@media (max-width: 1279px) { body { min-width: 0; } }

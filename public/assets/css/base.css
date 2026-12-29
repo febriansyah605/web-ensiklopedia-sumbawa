@@ -1,0 +1,37 @@
+/* ===== base.css : reset, font, warna dasar (disalin dari export Figma) ===== */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/inter-latin-variable.woff2') format('woff2');
+}
+
+:root {
+  --krem: #fcf7ef;
+  --coklat-gelap: #291e17;
+  --coklat: #55411f;
+  --emas: #b88b34;
+  --emas-terang: #d09d37;
+  --zaitun: #706b27;
+  --garis-coklat: #473d35;
+  --lebar-desain: 1512px;
+  --tinggi-nav: 80px;   /* tinggi navbar (desain asli 91px) */
+  --geser-nav: 5.5px;   /* setengah selisihnya, supaya isi navbar tetap di tengah */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { padding: 0; margin: 0; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--krem);
+  font-family: Arial, system-ui, sans-serif;
+  color: #000;
+  min-width: 1280px;
+}
+
+a { color: inherit; text-decoration: inherit; }
+button { border-style: none; width: auto; overflow: visible; background: transparent; font: inherit; line-height: normal; color: inherit; cursor: pointer; -webkit-appearance: none; }
+input, textarea, select { font: inherit; background-color: inherit; border: none; outline: none; }
+img, svg, video, canvas, picture { display: block; }

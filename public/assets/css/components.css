@@ -1,0 +1,227 @@
+/* ===== components.css : navbar & footer pengunjung ===== */
+
+/* ---------- NAVBAR (tinggi var(--tinggi-nav), lebar desain 1512px) ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--tinggi-nav);
+  /* di paling atas: solid #291e17 persis desain */
+  background-color: var(--coklat-gelap);
+  -webkit-backdrop-filter: blur(0);
+  backdrop-filter: blur(0);
+  transition: background-color .3s ease, backdrop-filter .3s ease, -webkit-backdrop-filter .3s ease;
+}
+/* saat halaman di-scroll: kaca tipis (sedikit transparan + blur halus), JS menambah kelas ini */
+.navbar.is-kaca {
+  background-color: rgba(41, 30, 23, .88);
+  -webkit-backdrop-filter: blur(30px) saturate(115%);
+  backdrop-filter: blur(30px) saturate(115%);
+}
+.navbar__inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--lebar-desain);
+  height: var(--tinggi-nav);
+  margin: 0 auto;
+}
+
+/* logo: pil putih berisi lambang UTS + lambang Sumbawa */
+.navbar__logo {
+  position: absolute;
+  left: 4.6%; top: calc(21px - var(--geser-nav)); width: 5.6%; height: 49px;
+}
+.navbar__logo-bg {
+  position: absolute; inset: 0;
+  border-radius: 23.5px;
+  background-color: var(--krem);
+}
+.navbar__logo-isi {
+  position: absolute;
+  left: 10.6%; top: 8px; right: 8.2%; width: 81.2%; height: 36px;
+}
+.navbar__logo-uts {
+  position: absolute; overflow: hidden;
+  left: 46.6%; top: 0; right: 0; width: 53.4%; aspect-ratio: 1.08; height: auto;
+}
+.navbar__logo-uts img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  transform: translate(26.5px, 0) scale(2.44, 1);
+}
+.navbar__logo-sumbawa {
+  position: absolute; overflow: hidden;
+  left: 0; top: 0.3px; width: 36.6%; aspect-ratio: 0.71; height: auto;
+}
+.navbar__logo-sumbawa img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+}
+
+/* teks "Ensiklopedia / kebudayaan sumbawa" */
+.navbar__judul {
+  position: absolute;
+  left: 11.4%; top: calc(24px - var(--geser-nav)); width: 9.8%;
+  font-family: "Times New Roman", system-ui, sans-serif;
+  color: #fff;
+  white-space: nowrap;
+}
+.navbar__judul strong { display: block; font-size: 20px; font-weight: 700; }
+.navbar__judul span   { display: block; font-size: 16px; font-weight: 400; }
+
+/* menu */
+.nav-item {
+  position: absolute; top: 0; height: var(--tinggi-nav);
+}
+.nav-item__btn {
+  display: flex; align-items: flex-start; justify-content: center;
+  width: 100%; height: var(--tinggi-nav);
+  padding-top: calc(40px - var(--geser-nav));
+  text-align: center;
+  font-family: Arial, system-ui, sans-serif;
+  font-size: 13px; font-weight: 400; text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+@media (hover: hover) and (pointer: fine) { .nav-item__btn:hover { color: var(--emas); } }
+.nav-item.is-aktif .nav-item__btn,
+.nav-item.is-buka  .nav-item__btn {
+  color: var(--emas);
+  text-decoration: underline;
+}
+
+/* dropdown (diukur dari gambar acuan: lebar ~249px, latar #241802, rata kiri dengan teks menu) */
+.nav-item__anchor {
+  position: absolute; top: 0; left: 50%;
+  transform: translateX(-50%);
+  height: var(--tinggi-nav);
+}
+.nav-item__anchor .nav-item__btn { width: auto; }
+.nav-dropdown {
+  position: absolute;
+  top: var(--tinggi-nav); left: 0;
+  width: 249px;
+  padding: 10px 0;
+  list-style: none;
+  background-color: #241802;
+  opacity: 0; visibility: hidden;
+  transform: translateY(-6px);
+  transition: opacity .2s ease, transform .2s ease, visibility .2s;
+}
+.nav-dropdown--kanan { left: auto; right: 0; }
+.nav-item.is-buka .nav-dropdown {
+  opacity: 1; visibility: visible;
+  transform: translateY(0);
+}
+.nav-dropdown a {
+  display: block;
+  padding: 12.5px 17px;
+  font-size: 13px; line-height: 16px;
+  text-transform: uppercase;
+  color: #fff;
+  transition: background-color .2s ease;
+}
+@media (hover: hover) and (pointer: fine) { .nav-dropdown a:hover { background-color: #342a21; } }
+.nav-dropdown__kosong {
+  display: block; padding: 12.5px 17px;
+  font-size: 13px; line-height: 16px; text-transform: none;
+  color: rgba(255, 255, 255, .55);
+}
+
+/* toggle bahasa ID / EN */
+.navbar__bahasa {
+  position: absolute;
+  left: 90.1%; top: calc(29px - var(--geser-nav)); width: 5.4%; height: 39px;
+}
+.navbar__bahasa-garis {
+  position: absolute; inset: 0;
+  border: 1px solid var(--garis-coklat);
+  border-radius: 100px;
+}
+.navbar__bahasa-pil {
+  position: absolute;
+  left: 3.7%; top: 7.7%; width: 50.6%; height: 84.6%;
+  border-radius: 100px;
+  background-color: var(--emas-terang);
+  transition: left .3s ease-out;
+}
+.navbar__bahasa.is-en-aktif .navbar__bahasa-pil { left: 45.7%; }
+.navbar__bahasa button {
+  position: absolute; top: 12px; width: 50.6%; height: 16px;
+  text-align: center;
+  font-size: 13px; font-weight: 700; color: #fff; line-height: 16px;
+  cursor: pointer;
+}
+.navbar__bahasa .is-id { left: 3.7%; }
+.navbar__bahasa .is-en { left: 46.9%; }
+
+/* ---------- FOOTER (batang gelap 136px) ---------- */
+.footer {
+  height: 136px;
+  background-color: var(--coklat-gelap);
+}
+.footer__inner {
+  position: relative;
+  width: 100%;
+  max-width: var(--lebar-desain);
+  height: 136px;
+  margin: 0 auto;
+}
+.footer__hakcipta {
+  position: absolute;
+  left: 137px; top: 59px;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 14px; font-weight: 400; color: #fff;
+  white-space: nowrap;
+}
+.footer__form {
+  position: absolute;
+  right: 137px; top: 43px;
+  width: 415px; height: 50px;
+  display: flex;
+}
+.footer__input {
+  flex: 1 1 auto; min-width: 0; height: 50px;
+  background-color: #fff;
+  text-align: center;
+  font-size: 20px; letter-spacing: 0.6px;
+  color: #000;
+}
+.footer__input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+  text-transform: capitalize;
+  opacity: 1;
+}
+.footer__kirim {
+  flex: 0 0 110px; height: 50px;
+  background-color: var(--zaitun);
+  color: #fff;
+  font-size: 20px; text-transform: uppercase;
+  transition: filter .2s ease;
+}
+@media (hover: hover) and (pointer: fine) { .footer__kirim:hover { filter: brightness(1.15); } }
+.footer__pesan {
+  position: absolute;
+  right: 137px; top: 100px; width: 415px;
+  font-size: 13px; color: var(--emas-terang);
+  text-align: center;
+}
+
+/* ===== Motif kain brokat pada header cokelat (pengunjung: .kepala, admin: .akepala) =====
+   Di Figma: gambar kain-brokat-maroon.png menyelimuti shape cokelat dengan opacity 2%.
+   Ubah --opacity-kain jika ingin motif lebih terlihat (mis. 0.05 = 5%). */
+.kepala, .akepala {
+  --opacity-kain: 0.02;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.kepala::before, .akepala::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../images/kain/kain-brokat-maroon.png") center / cover no-repeat;
+  opacity: var(--opacity-kain);
+  pointer-events: none;
+}

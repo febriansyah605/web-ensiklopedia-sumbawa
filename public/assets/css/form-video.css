@@ -1,0 +1,4 @@
+/* form video: kolom link selebar kanvas + editor deskripsi (gaya editor ikut admin.css) */
+.link-video { display: block; width: 100%; height: 72px; margin: 34px 0 45px; padding: 0 24px; border: 1px solid #333; font-size: 22px; box-sizing: border-box; }
+.link-video::placeholder { color: #999; }
+#editor { min-height: 220px; }

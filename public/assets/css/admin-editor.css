@@ -1,0 +1,5 @@
+
+/* slider Artikel / Virtual Tour di halaman Draft */
+.slider-draft { display: inline-flex; border: 1px solid #cfc6bb; background: #fff; margin: 0 0 20px; }
+.slider-draft a { padding: 12px 28px; font: 700 14px Arial, sans-serif; color: #291e17; text-decoration: none; }
+.slider-draft a.on { background: #2b1f18; color: #fff; }

@@ -1,0 +1,58 @@
+/* ===== beranda-visual.css : Visual 360° + media partner (koordinat desain, "top" = desain - 3667) ===== */
+.b-visual { position: relative; z-index: 1; overflow-x: clip; }
+.b-visual__pita-gelap { position: absolute; left: 0; top: 0; width: 100%; height: 216px; background: var(--coklat-gelap); }
+.b-visual__stage { position: relative; width: 100%; max-width: var(--lebar-desain); height: 1978px; margin: 0 auto; font-family: Inter, system-ui, sans-serif; }
+.b-visual__stage > * { position: absolute; margin: 0; }
+
+.vt-pengantar { left: 137px; top: 80px; width: 1238px; text-align: center; font-size: 16px; font-weight: 300; line-height: 24px; color: #fff; }
+.vt-kain { left: 50%; top: 216px; width: 1513px; height: 934px; transform: translateX(-50%); overflow: hidden; pointer-events: none; }
+.vt-kain img { position: absolute; left: -106px; top: 1px; width: 1725px; height: 971px; opacity: .15; filter: saturate(.4) brightness(2); }
+.vt-judul { left: 0; top: 304px; width: 100%; height: 72px; text-align: center; font: 400 64px "Times New Roman", system-ui, sans-serif; color: #000; }
+
+/* karusel: 3 kartu terlihat, geser 1 kartu per klik */
+.vt-window { left: 241px; top: 471px; width: 1029px; height: 409px; overflow: hidden; }
+.vt-window.is-pendek { display: flex; justify-content: center; }
+.vt-track { display: flex; gap: 39px; width: max-content; transition: transform .45s ease; }
+.vt-card { flex: none; display: block; width: 317px; height: 409px; }
+.vt-card__bingkai { position: relative; display: block; width: 100%; height: 100%; overflow: hidden; border: 3px solid #b88b34; box-sizing: border-box; }
+.vt-card__foto { width: 100%; height: 100%; object-fit: cover; user-select: none; }
+.vt-card__gelap { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); opacity: 0; transition: opacity .35s ease; }
+.vt-card__info {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  padding: 0 8px; text-align: center; color: #fff; opacity: 0; transition: opacity .35s ease;
+}
+.vt-card__info img { width: 170px; height: auto; }
+.vt-card__info b { font: 700 30px/1.1 "Times New Roman", Times, serif; text-transform: uppercase; letter-spacing: .5px; text-wrap: balance; }
+@media (hover: hover) and (pointer: fine) { .vt-card:hover .vt-card__gelap, .vt-card:hover .vt-card__info { opacity: 1; } }
+
+.vt-panah { top: 622px; width: 107px; height: 107px; border-radius: 50%; background: #fff; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, .25)); transition: opacity .2s ease, transform .2s ease; }
+.vt-panah img { position: absolute; width: 30px; height: 32px; }
+.vt-panah--kiri { left: 85px; }
+.vt-panah--kiri img { left: 37px; top: 37px; }
+.vt-panah--kanan { left: 1321px; }
+.vt-panah--kanan img { left: 40px; top: 38px; transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) { .vt-panah:hover { transform: scale(1.05); } }
+.vt-panah:disabled { opacity: .4; pointer-events: none; }
+
+.vt-titik { left: 0; top: 915px; width: 100%; display: flex; justify-content: center; gap: 5px; }
+.vt-titik button { width: 14px; height: 14px; border-radius: 100px; background: #fff; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, .25)); transition: width .3s ease, background .3s ease; }
+.vt-titik button.is-on { width: 31px; background: #decc96; }
+
+.vt-uraian { left: 137px; top: 1068px; width: 1238px; text-align: center; font-size: 13px; color: #888; }
+.vt-pita { left: 50%; top: 1150px; width: calc(100vw + 20px); min-width: 1529px; height: 84px; transform: translateX(-50%); background: var(--krem); filter: drop-shadow(0 -5px 2px rgba(0, 0, 0, .25)); }
+
+/* ---------- MEDIA PARTNER ---------- */
+.mp-judul { left: 0; top: 1267px; width: 100%; height: 72px; text-align: center; font: 700 44px "Times New Roman", system-ui, sans-serif; letter-spacing: 2.2px; text-transform: capitalize; color: #000; }
+.mp-uraian { left: 304px; top: 1339px; width: 904px; text-align: center; font-size: 20px; color: #000; }
+.mp-jabat { left: 675px; top: 1592px; width: 162px; height: 151px; object-fit: cover; opacity: .2; }
+.mp-card { top: 1512px; width: 312px; height: 312px; background: #e9dfd7; transition: background-color .35s ease, box-shadow .35s ease; }
+@media (hover: hover) and (pointer: fine) { .mp-card:hover { background: #FCF7EF; box-shadow: inset 0 0 0 1px #e9dfd7; } }
+.mp-card__logo { position: absolute; top: 46px; overflow: hidden; display: block; }
+.mp-card__logo img { position: absolute; inset: 0; width: 100%; height: 100%; filter: saturate(0); transition: filter .35s ease; }
+@media (hover: hover) and (pointer: fine) { .mp-card:hover .mp-card__logo img { filter: saturate(1); } }
+.mp-card__logo--1 { left: 37.2%; width: 25.6%; aspect-ratio: .71; }
+.mp-card__logo--1 img { object-fit: cover; }
+.mp-card__logo--2 { left: 30.4%; width: 39.1%; aspect-ratio: 1.08; }
+.mp-card__logo--2 img { transform: translate(87px, 0) scale(2.43, 1); }
+.mp-card__nama { position: absolute; left: 0; top: 242px; width: 100%; height: 23px; text-align: center; font-size: 16px; font-weight: 700; color: #000; }
+

@@ -1,0 +1,120 @@
+/* ===== beranda.css : bagian atas Beranda (hero, pintasan, kata sambutan) ===== */
+html { scroll-behavior: smooth; }
+[id="artikel"], [id="video"], [id="visual360"] { scroll-margin-top: var(--tinggi-nav); }
+
+.b-atas { position: relative; z-index: 2; overflow-x: clip; }
+.b-atas__stage {
+  position: relative;
+  width: 100%; max-width: var(--lebar-desain);
+  height: 1595px;            /* 1866 - 91 (navbar) - 180 (hero dinaikkan) */
+  margin: 0 auto;
+}
+
+/* ---------- HERO ---------- */
+.hero { position: absolute; inset: 0 auto auto 0; width: 100%; height: 0; }
+.hero__abu { position: absolute; left: 0; top: 0; width: 100%; height: 547px; background: #d9d9d9; }
+.hero__gambar, .hero__gelap { position: absolute; top: -1px; height: 630px; left: 50%; width: 100vw; transform: translateX(-50%); }
+.hero__gambar { overflow: hidden; }
+.hero__gelap { background: rgba(0, 0, 0, 0.3); }
+.hero__slide, .hero__default { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero__slide { object-fit: cover; opacity: 0; z-index: 0; }
+.hero__slide.is-prev { opacity: 1; z-index: 1; }
+.hero__slide.is-on { opacity: 1; z-index: 2; transition: opacity .3s ease-out; }
+/* gambar bawaan desain: persis transform dari Figma */
+.hero__default { height: 810px; transform: translate(-1.5px, -75.5px) scale(1.03, 1.45); } /* bingkai hero kini 630px; gambar tetap ukuran desain, bagian bawah tertutup pintasan */
+
+.hero__sapa {
+  position: absolute; left: 69px; top: 104px;
+  font-size: 13px; font-weight: 700; letter-spacing: 1.4px; color: var(--emas-terang);
+  -webkit-text-stroke: 1px rgba(0, 0, 0, .1);
+}
+.hero__judul {
+  position: absolute; left: 69px; top: 134px; width: 1051px;
+  font-family: "Times New Roman", system-ui, sans-serif;
+  font-size: 52px; font-weight: 400; color: #fff;
+}
+.hero__hias { position: absolute; left: 69px; top: 272px; width: 213px; height: 10px; }
+.hero__hias-garis { position: absolute; top: 5px; width: 95px; height: 0; border-top: 1px solid var(--emas); }
+.hero__hias-bintang { position: absolute; left: 102px; top: 0; width: 9px; font: 400 10px "Times New Roman", serif; color: #fff; line-height: 10px; }
+.hero__tagline {
+  position: absolute; left: 69px; top: 304px; width: 640px;
+  font-size: 13px; letter-spacing: 1.3px; color: #fff;
+}
+.hero__tagline strong { font-weight: 700; }
+.hero__tagline span { font-weight: 400; }
+
+.hero__tombol {
+  position: absolute; top: 410px; width: 164px; height: 50px;
+  display: flex; align-items: center;
+  font-size: 13px; font-weight: 700; color: #000; white-space: nowrap;
+  transition: filter .2s ease;
+}
+@media (hover: hover) and (pointer: fine) { .hero__tombol:hover { filter: brightness(.93); } }
+.hero__tombol--emas  { left: 69px;  background: var(--emas-terang); padding-left: 10px; }
+.hero__tombol--putih { left: 249px; background: #fff; padding-left: 16px; }
+.hero__tombol img { position: static; width: 8.5px; height: 14.5px; margin-left: auto; margin-right: 14px; }
+
+/* ---------- 3 PINTASAN ---------- */
+.pintasan {
+  position: absolute; left: 224px; top: 547px; width: 1064px; height: 316px;
+  background: var(--krem);
+  box-shadow: 0 -21px 20px rgba(0, 0, 0, .25);
+}
+.pintasan__isi { position: absolute; left: 0; top: 0; width: 100%; height: 0; }
+.pintasan__garis { position: absolute; top: 600px; width: 1px; height: 204px; background: var(--emas); }
+.pintasan__item { position: absolute; top: 624px; width: 285px; height: 120px; color: #000; display: block; }
+.pintasan__item strong {
+  position: absolute; left: 68px; top: 0; width: 246px;
+  font: 700 20px "Times New Roman", system-ui, sans-serif;
+}
+.pintasan__item em {
+  position: absolute; left: 68px; top: 33px; width: 210px;
+  font: 400 12px Arial, system-ui, sans-serif; font-style: normal;
+}
+.pintasan__lingkar { position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; }
+.pintasan__lingkar--krem { background: #f5efe2; }
+.pintasan__lingkar--emas { background: rgba(184, 139, 52, .23); }
+.pintasan__ikon { position: absolute; width: 40px; height: 40px; overflow: hidden; }
+.pintasan__ikon img { position: absolute; }
+
+/* ---------- KATA SAMBUTAN ---------- */
+.sambutan__label {
+  position: absolute; left: 136px; top: 992px;
+  font-size: 16px; font-weight: 700; letter-spacing: .8px; color: var(--emas-terang);
+}
+.sambutan__judul {
+  position: absolute; left: 136px; top: 1026px; width: 516px;
+  font: 400 44px "Times New Roman", system-ui, sans-serif; letter-spacing: 2.2px; color: #000;
+}
+.sambutan__teks {
+  position: absolute; left: 136px; top: 1143px; width: 703px; height: 201px; overflow: hidden;
+  font-size: 20px; letter-spacing: 1px; text-align: justify; color: #000;
+  display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical;
+}
+.sambutan__teks strong { font-weight: 700; }
+.sambutan__tombol {
+  position: absolute; left: 136px; top: 1376px; width: 227px; height: 58px;
+  background: #2a1c19; color: #fff;
+  font-size: 15px; font-weight: 700; letter-spacing: .8px;
+  transition: filter .2s ease;
+}
+@media (hover: hover) and (pointer: fine) { .sambutan__tombol:hover { filter: brightness(1.25); } }
+.sambutan__tombol span { position: absolute; left: 35px; top: 21px; }
+.sambutan__tombol img { position: absolute; left: 184px; top: 22px; width: 8.5px; height: 14.5px; }
+.sambutan__kotak {
+  position: absolute; left: 914px; top: 974px; width: 460px; height: 460px; border-radius: 41px;
+  background-image: linear-gradient(214.8deg, #9a7952 5.9%, #3c2a20 98.2%);
+}
+.sambutan__foto {
+  position: absolute; left: 964px; top: 1024px; width: 360px; height: 360px;
+  border-radius: 50%; overflow: hidden;
+}
+.sambutan__foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* pita krem berbayang di tepi bawah bagian ini */
+.b-atas__pita {
+  position: absolute; left: 50%; top: 1523px; width: 100vw; height: 72px;
+  transform: translateX(-50%);
+  background: var(--krem);
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, .25));
+}

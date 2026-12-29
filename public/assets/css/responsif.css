@@ -1,0 +1,48 @@
+/* ===== responsif.css : tahap 1 = navbar & footer pengunjung (hanya aktif di bawah 1180px) =====
+   Dimuat PALING AKHIR setelah semua CSS lain. Di layar >= 1180px tidak ada yang berubah. */
+.navbar__burger { display: none; }
+
+@media (max-width: 1180px) {
+  :root { --tinggi-nav: 64px; }
+  body { min-width: 0; }
+
+  /* --- navbar: baris atas (logo, judul, hamburger), menu muncul di bawahnya saat dibuka --- */
+  .navbar { height: auto; max-height: 100vh; max-height: 100dvh; overflow-y: auto; }
+  .navbar__inner { height: auto; display: flex; flex-wrap: wrap; align-items: center; padding: 0 16px; }
+  .navbar__logo { position: relative; left: auto; top: auto; flex: 0 0 84px; width: 84px; height: 49px; margin-block: calc((var(--tinggi-nav) - 49px) / 2); }
+  .navbar__judul { position: relative; left: auto; top: auto; width: auto; flex: 1 1 auto; min-width: 0; margin-left: 12px; }
+  .navbar__judul strong { font-size: 17px; }
+  .navbar__judul span { font-size: 13px; }
+
+  .navbar__burger { display: flex; order: 1; flex: 0 0 44px; height: 44px; flex-direction: column; justify-content: center; align-items: center; gap: 5px; margin-left: 4px; }
+  .navbar__burger span { display: block; width: 24px; height: 2px; border-radius: 2px; background: #fff; transition: transform .25s ease, opacity .2s ease; }
+  .navbar.is-menu .navbar__burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .navbar.is-menu .navbar__burger span:nth-child(2) { opacity: 0; }
+  .navbar.is-menu .navbar__burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* menu: tertutup = tersembunyi, terbuka = daftar vertikal selebar layar */
+  .nav-item, .navbar__bahasa { display: none; }
+  .navbar.is-menu .nav-item { display: block; order: 2; flex: 0 0 100%; position: static; left: auto !important; width: 100% !important; height: auto; border-top: 1px solid var(--garis-coklat); }
+  .nav-item__btn { height: auto; padding: 16px 4px; justify-content: space-between; align-items: center; font-size: 14px; }
+  .nav-item__anchor { position: static; transform: none; height: auto; width: 100%; }
+  .nav-item__anchor .nav-item__btn { width: 100%; }
+  button.nav-item__btn::after { content: "\25BE"; margin-left: 8px; font-size: 12px; transition: transform .2s ease; }
+  .nav-item.is-buka button.nav-item__btn::after { transform: rotate(180deg); }
+
+  /* dropdown jadi akordeon (dibuka dengan ketukan, tanpa hover) */
+  .nav-dropdown, .nav-dropdown--kanan { position: static; width: 100%; padding: 0 0 8px 12px; background: transparent; opacity: 1; visibility: visible; transform: none; transition: none; display: none; }
+  .nav-item.is-buka .nav-dropdown { display: block; }
+  .nav-dropdown a { padding: 11px 12px; }
+
+  .navbar.is-menu .navbar__bahasa { display: block; order: 3; position: relative; left: auto; top: auto; width: 82px; height: 39px; margin: 12px 0 18px; }
+
+  /* --- footer: ditumpuk ke bawah, rata tengah --- */
+  .footer { height: auto; padding: 32px 20px 36px; }
+  .footer__inner { height: auto; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+  .footer__hakcipta, .footer__form, .footer__pesan { position: static; }
+  .footer__form { order: 1; width: 100%; max-width: 415px; }
+  .footer__hakcipta { order: 2; white-space: normal; text-align: center; font-size: 13px; }
+  .footer__pesan { order: 3; width: auto; }
+  .footer__input { font-size: 16px; }          /* 16px mencegah iPhone memperbesar layar saat kolom diketik */
+  .footer__kirim { flex-basis: 96px; font-size: 16px; }
+}

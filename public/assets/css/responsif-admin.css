@@ -1,0 +1,57 @@
+/* panel admin di layar kecil; desktop (>= 1280px) tidak berubah */
+@media (max-width: 1279px) {
+  body { min-width: 0; }
+  .akepala { height: auto; padding: 92px 20px 32px; }
+  .akepala h1 { font-size: clamp(28px, 6vw, 40px); }
+  .akepala p { width: auto; max-width: 710px; }
+  .awadah { width: auto; max-width: 1238px; padding: 40px 16px; }
+  .akaki { height: auto; padding: 32px 16px; text-align: center; }
+
+  .dash { flex-direction: column; align-items: center; gap: 32px; }
+  .kartu { width: 100%; max-width: 722px; gap: 20px; }
+  .grafik { width: 100%; max-width: 722px; height: auto; padding: 16px; }
+  .filter { gap: 8px; }
+  .filter button { flex: 1; width: auto; min-width: 0; height: 48px; font-size: 15px; }
+  .plot { padding-left: 24px; padding-right: 36px; margin-bottom: 120px; }
+  .plot .batang { gap: 8px; }
+  .batang span { font-size: 11px; }
+  .skala { right: 36px; left: 24px; }
+  .skala span { margin-left: 6px; font-size: 11px; }
+
+  /* tabel digeser ke samping */
+  .tabel, .data { overflow-x: auto; }
+  .tabel { margin-top: 48px; padding: 16px; }
+  .tabel table, .data table { min-width: 640px; }
+  .data { min-height: 0; }
+  .data:has(details[open]) { padding-bottom: 100px; }
+  .tabel__alat, .halaman { flex-wrap: wrap; gap: 10px; }
+
+  .ingat { flex-wrap: wrap; gap: 12px; }
+  .ingat p { flex-basis: 100%; }
+  .ingat button { flex: 1; }
+  .isian { padding: 20px; }
+  .isian select { height: 56px; padding: 0 12px; font-size: 16px; }
+  .isian .judul { font-size: 22px; }
+  .unggah { min-height: 260px; font-size: 18px; text-align: center; }
+  .unggah:has(.link) { min-height: 260px; }
+  .link { width: 90%; }
+  .link-video { height: 56px; padding: 0 12px; font-size: 16px; }
+  #editor { overflow-wrap: anywhere; }
+  .sumber { flex-wrap: wrap; margin-top: 32px; }
+  .sumber input { min-width: 0; flex-basis: 200px; }
+  .bawah { gap: 16px; margin-top: 40px; }
+
+  .grid-admin { justify-content: center; gap: 24px; }
+  .grid-tour { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .grid-tour img { width: 100%; height: auto; aspect-ratio: 362 / 465; }
+  .t-edit { margin-top: 0; }
+  .awadah .sambut img { max-width: 100%; }
+}
+/* navbar admin jadi hamburger */
+@media (max-width: 1180px) {
+  .amenu { display: none; }
+  .navbar.is-menu .amenu { display: flex; position: static; order: 2; flex: 0 0 100%; flex-direction: column; align-items: flex-start; gap: 0; padding-bottom: 10px; }
+  .amenu a { width: 100%; padding: 14px 4px; border-top: 1px solid var(--garis-coklat); font-size: 14px; }
+  .keluar { position: static; transform: none; order: 1; }
+  .keluar button { width: 40px; height: 40px; }
+}
